@@ -1,0 +1,69 @@
+syntax = "proto3";
+
+package scadex.events.v1;
+option csharp_namespace = "Scadex.Sdk.Wire.V1";
+
+enum QualityCode {
+  QUALITY_CODE_UNSPECIFIED = 0;
+  QUALITY_CODE_GOOD = 1;
+  QUALITY_CODE_UNCERTAIN = 2;
+  QUALITY_CODE_BAD = 3;
+}
+
+message CanonicalValue {
+  oneof value {
+    bool bool_value = 1;
+    sint64 int64_value = 2;
+    uint64 uint64_value = 3;
+    double double_value = 4;
+    string string_value = 5;
+    bytes bytes_value = 6;
+    string json_value = 7;
+    bool null_value = 8;
+  }
+}
+
+message TagValue {
+  uint64 tag_id = 1;
+  uint64 sequence = 2;
+  uint64 timeline_sequence = 3;
+  sint64 timestamp_ns = 4;
+  QualityCode quality = 5;
+  string quality_detail = 6;
+  CanonicalValue value = 7;
+  string correlation_id = 8;
+  string producer_module_id = 9;
+  // The value as the source reported it. Set only when scaling changed it.
+  CanonicalValue raw_value = 10;
+}
+
+message TagValueBatch {
+  uint32 schema_version = 1;
+  string batch_id = 2;
+  repeated TagValue values = 3;
+}
+
+enum MetadataEventKind {
+  METADATA_EVENT_KIND_UNSPECIFIED = 0;
+  METADATA_EVENT_KIND_TAG_CREATED = 1;
+  METADATA_EVENT_KIND_TAG_UPDATED = 2;
+  METADATA_EVENT_KIND_TAG_DELETED = 3;
+}
+
+message TagMetadataEvent {
+  uint32 schema_version = 1;
+  string event_id = 2;
+  uint64 timeline_sequence = 3;
+  sint64 timestamp_ns = 4;
+  MetadataEventKind kind = 5;
+  uint64 tag_id = 6;
+  string public_id = 7;
+  string path = 8;
+  string tag_kind = 9;
+  bool enabled = 10;
+  int32 data_type = 11;
+  string unit = 12;
+  string display_name = 13;
+  string description = 14;
+  string producer_module_id = 15;
+}

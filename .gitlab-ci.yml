@@ -1,0 +1,21 @@
+# Builds the contract, runs its tests, and on a version tag packs it and publishes both packages to this project's package registry
+# (the module repositories restore Scadex.Sdk from there).
+build:
+  image: mcr.microsoft.com/dotnet/sdk:10.0.403
+  script:
+    - dotnet build Scadex.Sdk.slnx --configuration Release
+
+# The contract's own tests (tests/): the value, path and wire types, the driver contract and the standard driver endpoints. No gateway, no network.
+test:
+  image: mcr.microsoft.com/dotnet/sdk:10.0.403
+  script:
+    - dotnet test Scadex.Sdk.slnx --configuration Release
+
+publish:
+  image: mcr.microsoft.com/dotnet/sdk:10.0.403
+  needs: ["test"]
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^v[0-9]+\.[0-9]+\.[0-9]+$/
+  script:
+    - dotnet pack Scadex.Sdk.slnx --configuration Release --output out
+    - dotnet nuget push "out/*.nupkg" --source "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/nuget/index.json" --api-key "$CI_JOB_TOKEN"

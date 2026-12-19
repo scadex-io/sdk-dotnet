@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Scadex.Sdk/Scadex.Sdk.csproj" />
+  <Project Path="Scadex.Sdk.AspNetCore/Scadex.Sdk.AspNetCore.csproj" />
+  <Project Path="tests/Scadex.Sdk.Tests/Scadex.Sdk.Tests.csproj" />
+  <Project Path="tests/Scadex.Sdk.AspNetCore.Tests/Scadex.Sdk.AspNetCore.Tests.csproj" />
+</Solution>

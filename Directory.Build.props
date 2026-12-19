@@ -1,0 +1,18 @@
+<Project>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <Product>Scadex</Product>
+    <Company>scadex.io</Company>
+    <Authors>scadex.io</Authors>
+    <PackageProjectUrl>https://scadex.io</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/scadex-io/sdk-dotnet</RepositoryUrl>
+    <IsPackable>false</IsPackable>
+    <!-- The module contract. Its major.minor is what a module.json's sdkVersion is checked against. -->
+    <ScadexSdkVersion>1.12.0</ScadexSdkVersion>
+  </PropertyGroup>
+
+</Project>

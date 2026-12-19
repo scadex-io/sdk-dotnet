@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Version>$(ScadexSdkVersion)</Version>
+    <IsPackable>true</IsPackable>
+    <PackageId>Scadex.Sdk.AspNetCore</PackageId>
+    <Description>Restricted ASP.NET Core endpoint contract for Scadex gateway modules.</Description>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Scadex.Sdk\Scadex.Sdk.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+</Project>
