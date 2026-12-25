@@ -62,3 +62,34 @@ public sealed class PublicRouteTests
         Assert.NotEqual(new PublicRoute(10, 100, 1000), new PublicRoute(10, 100, 1001));
     }
 }
+
+/// <summary>What contract 1.13 added to the route contract has a default, so a gateway or a test double from before it still compiles and says what it lacks.</summary>
+public sealed class ShortAddressContractTests
+{
+    private sealed class OlderRoutes : IModuleEndpointRouteBuilder
+    {
+        private sealed class Convention : IModuleEndpointConventionBuilder
+        {
+            public IModuleEndpointConventionBuilder WithName(string name) => this;
+            public IModuleEndpointConventionBuilder WithSummary(string summary) => this;
+            public IModuleEndpointConventionBuilder WithDescription(string description) => this;
+            public IModuleEndpointConventionBuilder Produces(int statusCode, string? contentType = null) => this;
+            public IModuleEndpointConventionBuilder WritesTagValues() => this;
+            public IModuleEndpointConventionBuilder Public(PublicRoute limits) => this;
+        }
+
+        public IModuleEndpointConventionBuilder MapGet(string pattern, Delegate handler) => new Convention();
+        public IModuleEndpointConventionBuilder MapPost(string pattern, Delegate handler) => new Convention();
+        public IModuleEndpointConventionBuilder MapPut(string pattern, Delegate handler) => new Convention();
+        public IModuleEndpointConventionBuilder MapPatch(string pattern, Delegate handler) => new Convention();
+        public IModuleEndpointConventionBuilder MapDelete(string pattern, Delegate handler) => new Convention();
+    }
+
+    [Fact]
+    public void A_route_builder_from_before_1_13_says_that_it_has_neither()
+    {
+        IModuleEndpointRouteBuilder routes = new OlderRoutes();
+        Assert.Throws<NotSupportedException>(() => routes.MapAny("/x", () => 1));
+        Assert.Throws<NotSupportedException>(() => routes.MapGet("/x", () => 1).AtAddress("/x"));
+    }
+}

@@ -15,4 +15,7 @@ public static class TagWriteOrigin
     /// <summary>A script action on a view: the view, the component it is on (none for the view's own events) and the event.</summary>
     public static string ViewScript(string view, string? component, string eventName) =>
         $"view:{string.Join(" › ", new[] { view, component, eventName }.Where(part => !string.IsNullOrWhiteSpace(part)))}";
+
+    /// <summary>An HTTP endpoint kept on the gateway, by its name. Added in contract 1.13.</summary>
+    public static string Endpoint(string name) => $"endpoint:{name}";
 }

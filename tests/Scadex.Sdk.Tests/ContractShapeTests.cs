@@ -66,6 +66,9 @@ public sealed class ContractShapeTests
         (typeof(ModuleCollectionInfo), ["Name", "Documents", "Bytes", "UpdatedAt"]),
         (typeof(ModuleAssetInfo), ["Path", "ContentType", "Size", "Sha256", "CreatedAt", "UpdatedAt", "Metadata", "UpdatedBy"]),
         (typeof(ModuleAccess), ["Read", "Write"]),
+        // contract 1.13: named queries for modules
+        (typeof(ModuleQueryRequest), ["Name", "Parameters", "PrincipalId", "DryRun"]),
+        (typeof(ModuleQueryResult), ["Outcome", "Rows", "RowsAffected", "Error"]),
     ];
 
     private static IEnumerable<string[]> Constructors(Type type) =>

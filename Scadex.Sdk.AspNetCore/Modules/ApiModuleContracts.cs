@@ -24,6 +24,15 @@ public interface IModuleEndpointRouteBuilder
     IModuleEndpointConventionBuilder MapPut(string pattern, Delegate handler);
     IModuleEndpointConventionBuilder MapPatch(string pattern, Delegate handler);
     IModuleEndpointConventionBuilder MapDelete(string pattern, Delegate handler);
+
+    /// <summary>
+    /// One handler for every method, HEAD, OPTIONS and any custom one included: for a module that has a table of routes of its own behind one
+    /// pattern (<c>/call/{**path}</c>) and answers what it doesn't know itself. The route must be <see cref="IModuleEndpointConventionBuilder.Public"/>:
+    /// without a method there is no telling whether a call reads or changes something, which is what the sign-in policies go by.
+    /// Added in contract 1.13.
+    /// </summary>
+    IModuleEndpointConventionBuilder MapAny(string pattern, Delegate handler) =>
+        throw new NotSupportedException("This gateway doesn't offer modules a route for every method.");
 }
 
 public interface IModuleEndpointConventionBuilder
@@ -49,6 +58,21 @@ public interface IModuleEndpointConventionBuilder
     /// Not available together with <see cref="WritesTagValues"/>.
     /// </summary>
     IModuleEndpointConventionBuilder Public(PublicRoute limits);
+
+    /// <summary>
+    /// Serves the endpoint at the short address the module asked for as well (<c>address</c> in module.json, granted as
+    /// <see cref="Scadex.Sdk.Modules.IModuleContext.Address"/>), at <paramref name="pattern"/> below it. Without a granted address it answers only at
+    /// its usual one, <c>/api/v1/modules/&lt;id&gt;/...</c>. Only for a <see cref="Public"/> endpoint.
+    /// <para>
+    /// What answers there is the module's, on the dashboard's own origin, so Core sees to it at both addresses that it can never act as the dashboard: a signed-in
+    /// browser is nobody there (its session is not looked at; an API key in the Authorization header still says who calls), an answer can set
+    /// no cookie and none of the headers that speak for the whole origin, and it is always sent with <c>nosniff</c> and a policy that lets a
+    /// page be shown but run nothing.
+    /// </para>
+    /// Added in contract 1.13.
+    /// </summary>
+    IModuleEndpointConventionBuilder AtAddress(string pattern) =>
+        throw new NotSupportedException("This gateway doesn't give modules an address of their own.");
 }
 
 /// <summary>

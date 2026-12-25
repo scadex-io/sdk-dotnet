@@ -109,6 +109,19 @@ public interface IModuleContext
     /// see <see cref="IModuleAssets"/>.
     /// </summary>
     IModuleAssets? Assets => null;
+
+    /// <summary>
+    /// The short address the gateway gave this module, such as <c>/endpoints</c>, or null when it asked for none (<c>address</c> in module.json)
+    /// or another module already has it. Endpoints marked with <c>AtAddress</c> answer below it. Added in contract 1.13: a module that uses it
+    /// declares <c>sdkVersion</c> 1.13, so it never loads on an older gateway where this would be missing.
+    /// </summary>
+    string? Address => null;
+
+    /// <summary>
+    /// The named queries kept on the gateway, to run by name, or null on a gateway that offers none to modules. Added in contract 1.13; see
+    /// <see cref="IModuleQueries"/>.
+    /// </summary>
+    IModuleQueries? Queries => null;
 }
 
 /// <summary>
