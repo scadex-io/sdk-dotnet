@@ -29,6 +29,13 @@ public sealed record ModuleScriptRequest(
     /// Not a constructor parameter, so modules built against an older SDK keep loading.
     /// </summary>
     public string? Origin { get; init; }
+
+    /// <summary>
+    /// How many of the gateway's own calls to itself led to this run: what stood in the <c>X-Scadex-Hops</c> header of the request that started it, or in the
+    /// message (<see cref="ModuleMessage.Hops"/>). A script that calls out with <c>system.net</c> passes on one more, and the gateway ends the chain when it gets long, so
+    /// scripts that call each other run out. Added in contract 1.13.
+    /// </summary>
+    public int Hops { get; init; }
 }
 
 /// <summary>One write the script asked for, and what became of it. <see cref="Applied"/> is false for a dry run.</summary>

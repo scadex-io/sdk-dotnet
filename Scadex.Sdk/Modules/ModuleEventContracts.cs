@@ -33,6 +33,12 @@ public sealed record ModuleMessage(string Name, JsonElement? Payload, string? Se
 {
     public const int MaxNameChars = 64;
 
+    /// <summary>
+    /// How many of the gateway's own calls to itself lie before this message; a module that runs a script for it passes the number on
+    /// (<see cref="ModuleScriptRequest.Hops"/>). Not a constructor parameter, so modules built against an older SDK keep loading. Added in contract 1.13.
+    /// </summary>
+    public int Hops { get; init; }
+
     /// <summary>A name is letters, digits, dots, dashes and underscores, so it reads the same in a URL, a log and a script.</summary>
     public static bool IsValidName(string? name) =>
         !string.IsNullOrEmpty(name) && name.Length <= MaxNameChars
