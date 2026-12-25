@@ -36,6 +36,13 @@ public sealed record ModuleScriptRequest(
     /// scripts that call each other run out. Added in contract 1.13.
     /// </summary>
     public int Hops { get; init; }
+
+    /// <summary>
+    /// Leaves a turn for the others: somebody outside the gateway decides how often this script runs, so together such scripts never take the last of the
+    /// turns modules share (<see cref="IModuleScripts.Concurrency"/>), and a scheduled job always finds one. Where there is only one turn, they take it one at a time.
+    /// Added in contract 1.13.
+    /// </summary>
+    public bool LeavesATurn { get; init; }
 }
 
 /// <summary>One write the script asked for, and what became of it. <see cref="Applied"/> is false for a dry run.</summary>
