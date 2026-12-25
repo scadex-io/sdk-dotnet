@@ -69,6 +69,8 @@ public sealed class ContractShapeTests
         // contract 1.13: named queries for modules
         (typeof(ModuleQueryRequest), ["Name", "Parameters", "PrincipalId", "DryRun"]),
         (typeof(ModuleQueryResult), ["Outcome", "Rows", "RowsAffected", "Error"]),
+        // contract 1.13: what a dry run answers for a call it doesn't send
+        (typeof(ModuleTrialAnswer), ["Call", "Status", "Body"]),
     ];
 
     private static IEnumerable<string[]> Constructors(Type type) =>
@@ -140,6 +142,7 @@ public sealed class ContractShapeTests
         Assert.False(request.DryRun);
         Assert.Null(request.CorrelationId);
         Assert.Null(request.EventValue);
+        Assert.Null(request.TrialAnswers);
         Assert.Equal(0ul, batch.MissedMessages);
         Assert.Null(result.CoveredUntil);
         Assert.False(result.CatchingUp);

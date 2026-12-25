@@ -43,7 +43,22 @@ public sealed record ModuleScriptRequest(
     /// Added in contract 1.13.
     /// </summary>
     public bool LeavesATurn { get; init; }
+
+    /// <summary>
+    /// What the script gets for its calls to other systems in a dry run, where none is sent: the answer whose <see cref="ModuleTrialAnswer.Call"/> is the call's.
+    /// A call without one gets an empty answer with status 200. Not used in a real run. Added in contract 1.13.
+    /// </summary>
+    public IReadOnlyList<ModuleTrialAnswer>? TrialAnswers { get; init; }
 }
+
+/// <summary>
+/// The answer a script got, or is to get, for a call to another system that a dry run doesn't send. Added in contract 1.13.
+/// </summary>
+/// <param name="Call">Which call: the method, the address without its query, and the HTTP connection's name in brackets where there is one, as
+/// <see cref="ModuleScriptResult.NotSent"/> has it.</param>
+/// <param name="Status">200 to 599.</param>
+/// <param name="Body">The answer's body, or null for an empty one.</param>
+public sealed record ModuleTrialAnswer(string Call, int Status = 200, string? Body = null);
 
 /// <summary>One write the script asked for, and what became of it. <see cref="Applied"/> is false for a dry run.</summary>
 public sealed record ModuleScriptWrite(string Path, ScadexValue Value, bool Applied, string? Error = null);
@@ -63,7 +78,14 @@ public sealed record ModuleScriptResult(
     ScadexValue? Value,
     IReadOnlyList<ModuleScriptWrite> Writes,
     IReadOnlyList<ModuleScriptLog> Logs,
-    TimeSpan Duration);
+    TimeSpan Duration)
+{
+    /// <summary>
+    /// The calls to other systems a dry run did not send, each once, in the order they were first made, with the answer the script got instead. Empty for a real run,
+    /// and there too when the script failed. Added in contract 1.13.
+    /// </summary>
+    public IReadOnlyList<ModuleTrialAnswer> NotSent { get; init; } = [];
+}
 
 /// <summary>
 /// The gateway's script sandbox, as a module may use it. A script runs in a separate worker process under hard
